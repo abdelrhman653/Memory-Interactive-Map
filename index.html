@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خريطة ذكرياتنا 🗺️✨</title>
+    <!-- مكتبة الخرائط المجانية Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #0f172a;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 10px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .header h1 { font-size: 22px; color: #38bdf8; margin-bottom: 5px; }
+        .header p { font-size: 13px; color: #94a3b8; }
+
+        /* مكان الخريطة */
+        #map {
+            width: 100%;
+            max-width: 450px;
+            height: 350px;
+            border-radius: 20px;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        /* كارت الذكرى المخفي */
+        .memory-card {
+            display: none;
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 450px;
+            width: 100%;
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: 20px;
+            text-align: center;
+            animation: slideUp 0.8s ease-in-out;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        .memory-card img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #38bdf8;
+        }
+        .memory-card h3 { color: #f43f5e; margin-bottom: 10px; font-size: 20px; }
+        .memory-card p { font-size: 14px; line-height: 1.8; color: #cbd5e1; }
+
+        .footer-credit {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #64748b;
+            text-align: center;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>📍 خريطة ذكرياتنا الخاصة</h1>
+    <p>اضغط على النقطة المنورة على الخريطة لاكتشاف السر! ✨</p>
+</div>
+
+<!-- الخريطة -->
+<div id="map"></div>
+
+<!-- كارت المفاجأة -->
+<div class="memory-card" id="memoryCard">
+    <!-- الصورة المخصصة -->
+    <img src="imgPhoto.jpg" alt="صورة المكان والذكرى" id="placeImg">
+    <h3 id="placeTitle">مكان أول لقاء ☕❤️</h3>
+    <p id="placeDesc">هنا في المكان ده اتكتبت بداية أجمل حكاية.. يوم ما اتقابلنا لأول مرة واكتشفنا إن اللي جاي كله أحلى سوا!</p>
+    
+    <!-- ملف الصوت الموسيقي -->
+    <audio id="mapSong" src="bg-music.mp3" preload="auto"></audio>
+</div>
+
+<!-- التوقيع -->
+<div class="footer-credit">
+    تطوير Abdelrhman Mohamed | Web Developer
+</div>
+
+<!-- تشغيل مكتبة الخرائط -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    // إحداثيات المكان بالزمالك
+    const lat = 30.06346;
+    const lng = 31.22159;
+
+    // إنشاء الخريطة
+    const map = L.map('map').setView([lat, lng], 16);
+
+    // شكل الخريطة المظلم الأنيق
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: 'Map data &copy; OpenStreetMap',
+        maxZoom: 19
+    }).addTo(map);
+
+    // إضافة علامة/دبوس على المكان
+    const marker = L.marker([lat, lng]).addTo(map);
+
+    // عند الضغط على العلامة
+    marker.on('click', function() {
+        document.getElementById('memoryCard').style.display = 'block';
+        
+        // تشغيل الموسيقى عند الضغط
+        const song = document.getElementById('mapSong');
+        if (song) { song.play().catch(e => console.log("Audio autoplay blocked")); }
+
+        // التمرير للكارت تلقائياً
+        document.getElementById('memoryCard').scrollIntoView({ behavior: 'smooth' });
+    });
+</script>
+
+</body>
+</html>
